@@ -1,0 +1,38 @@
+# Build outputs
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+*.md
+!README.md
+
+# APK files
+*.apk
+
+# Test files
+test/
+test_driver/
+
+# Misc
+.DS_Store
+*.log
+*.swp
+
+# Context files
+project_context.json

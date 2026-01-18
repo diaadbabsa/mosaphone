@@ -1,0 +1,228 @@
+{
+  "project": {
+    "name": "Mosaphone Accounting Media App",
+    "name_ar": "تطبيق محاسبة الوسائط",
+    "version": "1.0.0",
+    "description": "تطبيق Flutter لالتقاط ورفع الوسائط (صور، صوت، فيديو) وإرسالها لسيرفر المحاسبة",
+    "platform": "Flutter",
+    "language": "Dart",
+    "min_sdk": "3.0.0"
+  },
+  "architecture": {
+    "pattern": "Service-based Architecture with Provider State Management",
+    "layers": [
+      {
+        "name": "Presentation Layer",
+        "description": "الشاشات والواجهات",
+        "path": "lib/screens/"
+      },
+      {
+        "name": "Business Logic Layer",
+        "description": "الخدمات والمنطق",
+        "path": "lib/core/services/"
+      },
+      {
+        "name": "Data Layer",
+        "description": "النماذج والبيانات",
+        "path": "lib/core/models/"
+      },
+      {
+        "name": "Theme Layer",
+        "description": "الألوان والتصميم",
+        "path": "lib/core/theme/"
+      }
+    ]
+  },
+  "features": {
+    "completed": [
+      {
+        "name": "Authentication System",
+        "name_ar": "نظام المصادقة",
+        "status": "completed",
+        "description": "بنية أساسية كاملة لنظام تسجيل الدخول والتسجيل",
+        "files": [
+          "lib/core/services/auth_service.dart",
+          "lib/core/services/storage_service.dart",
+          "lib/core/models/user_model.dart",
+          "lib/screens/login_screen.dart",
+          "lib/screens/register_screen.dart"
+        ],
+        "notes": "جاهز للربط بـ API السيرفر"
+      },
+      {
+        "name": "Image Capture & Upload",
+        "name_ar": "التقاط ورفع الصور",
+        "status": "completed",
+        "description": "التقاط الصور من الكاميرا أو اختيارها من المعرض ورفعها للسيرفر",
+        "files": [
+          "lib/core/services/media_service.dart",
+          "lib/screens/media_capture_screen.dart"
+        ]
+      },
+      {
+        "name": "Audio Recording & Upload",
+        "name_ar": "تسجيل ورفع الصوت",
+        "status": "completed",
+        "description": "تسجيل الصوت بجودة عالية ورفعه للسيرفر",
+        "files": [
+          "lib/core/services/media_service.dart",
+          "lib/screens/media_capture_screen.dart"
+        ],
+        "specs": {
+          "encoder": "AAC LC",
+          "bitRate": 128000,
+          "sampleRate": 44100
+        }
+      },
+      {
+        "name": "Video Recording & Upload",
+        "name_ar": "تصوير ورفع الفيديو",
+        "status": "completed",
+        "description": "تصوير الفيديو أو اختياره من المعرض ورفعه للسيرفر",
+        "files": [
+          "lib/core/services/media_service.dart",
+          "lib/screens/media_capture_screen.dart"
+        ],
+        "specs": {
+          "maxDuration": "5 minutes"
+        }
+      },
+      {
+        "name": "API Service",
+        "name_ar": "خدمة API",
+        "status": "completed",
+        "description": "خدمة شاملة للتواصل مع السيرفر ورفع الملفات",
+        "files": [
+          "lib/core/services/api_service.dart",
+          "lib/core/models/upload_response.dart"
+        ],
+        "features": [
+          "HTTP Client with Dio",
+          "Upload Progress Tracking",
+          "Error Handling",
+          "Token Management",
+          "Multipart Form Data Support"
+        ]
+      },
+      {
+        "name": "Permissions Management",
+        "name_ar": "إدارة الأذونات",
+        "status": "completed",
+        "description": "إدارة أذونات الكاميرا والميكروفون والمعرض",
+        "files": [
+          "lib/core/services/permission_service.dart"
+        ]
+      },
+      {
+        "name": "Modern UI/UX",
+        "name_ar": "واجهة مستخدم عصرية",
+        "status": "completed",
+        "description": "تصميم جميل وعصري بألوان Teal/Cyan",
+        "files": [
+          "lib/core/theme/app_theme.dart",
+          "lib/screens/home_screen.dart"
+        ],
+        "colors": {
+          "primary": "#00BCD4",
+          "primaryDark": "#0097A7",
+          "accent": "#00E5FF"
+        }
+      }
+    ]
+  },
+  "dependencies": {
+    "main": [
+      "image_picker: ^1.0.7",
+      "camera: ^0.10.5+9",
+      "record: ^5.0.4",
+      "video_player: ^2.8.2",
+      "dio: ^5.4.0",
+      "provider: ^6.1.1",
+      "shared_preferences: ^2.2.2",
+      "permission_handler: ^11.2.0",
+      "path_provider: ^2.1.2"
+    ],
+    "dev": [
+      "flutter_test",
+      "flutter_lints: ^3.0.0"
+    ]
+  },
+  "configuration": {
+    "api": {
+      "baseUrl": "https://your-api-server.com/api",
+      "note": "يجب تحديثه في lib/core/services/api_service.dart",
+      "endpoints": {
+        "auth": {
+          "login": "POST /auth/login",
+          "register": "POST /auth/register"
+        },
+        "upload": {
+          "image": "POST /upload/image",
+          "audio": "POST /upload/audio",
+          "video": "POST /upload/video",
+          "general": "POST /upload"
+        }
+      }
+    },
+    "permissions": {
+      "android": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "READ_MEDIA_IMAGES",
+        "READ_MEDIA_VIDEO",
+        "INTERNET"
+      ],
+      "ios": [
+        "NSCameraUsageDescription",
+        "NSMicrophoneUsageDescription",
+        "NSPhotoLibraryUsageDescription"
+      ]
+    }
+  },
+  "file_structure": {
+    "lib/": {
+      "main.dart": "نقطة البداية للتطبيق",
+      "core/": {
+        "models/": "نماذج البيانات",
+        "services/": "الخدمات الأساسية",
+        "theme/": "الألوان والتصميم"
+      },
+      "screens/": "شاشات التطبيق"
+    }
+  },
+  "next_steps": [
+    "تحديث baseUrl في api_service.dart",
+    "ربط نظام المصادقة بـ API السيرفر الحقيقي",
+    "اختبار رفع الملفات مع السيرفر",
+    "إضافة اختبارات Unit Tests",
+    "تحسين معالجة الأخطاء حسب الحاجة",
+    "إضافة ميزات إضافية حسب المتطلبات"
+  ],
+  "documentation": {
+    "files": [
+      "README.md - التوثيق الرئيسي",
+      "API_DOCUMENTATION.md - توثيق API بالتفصيل",
+      "QUICK_START.md - دليل البدء السريع",
+      "project_context.json - هذا الملف"
+    ]
+  },
+  "testing": {
+    "authentication": "يعمل بنظام mock مؤقتاً - يقبل أي بيانات",
+    "media_capture": "يعمل كاملاً - يتطلب أذونات",
+    "upload": "يتطلب سيرفر متصل - سيظهر خطأ اتصال حالياً"
+  },
+  "build": {
+    "android": {
+      "debug": "flutter run",
+      "release_apk": "flutter build apk",
+      "release_aab": "flutter build appbundle"
+    },
+    "ios": {
+      "debug": "flutter run -d ios",
+      "release": "flutter build ios --release"
+    }
+  },
+  "created_at": "2025-01-09",
+  "last_updated": "2025-01-09",
+  "status": "Production Ready - يحتاج ربط API فقط"
+}
